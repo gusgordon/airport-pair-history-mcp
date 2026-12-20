@@ -38,6 +38,21 @@ Install [uv](https://docs.astral.sh/uv/) and Git. For a desktop client that acce
 
 The first run downloads code and dependencies. Clients that support the MCPB 0.4 uv runtime can also use the [desktop bundle](https://github.com/gusgordon/airport-pair-history-mcp/releases/download/v1.0.0/airport-pair-history.mcpb). The Python wheel, source code and bundle include the same data. This server starts a local process, opens no network listener and needs no user files.
 
+### Gemini CLI
+
+With [uv](https://docs.astral.sh/uv/) on your path, install the extension from the versioned release.
+
+```sh
+gemini extensions install https://github.com/gusgordon/airport-pair-history-mcp --ref gemini-v1.0.0
+gemini extensions list
+```
+
+Review the local command in [gemini-extension.json](gemini-extension.json). Restart Gemini CLI and check `/mcp`. Use one installation method per client to avoid duplicate tools. The extension starts the same three local tools and includes an [airport transfer skill](skills/airport-transfer-break-even/SKILL.md). First setup downloads Python dependencies. The server runs offline, but your assistant may send prompts and results to its model provider.
+
+> For two people flying one way, would $55 more for a shared ride erase the 2026-Q1 fare difference between ORD–DAL and MDW–DFW?
+
+Using the rounded means above, the one-way threshold is 2 × $39.16 = $78.32. A $55 increase **for the party** leaves $23.32. A $55 increase **per traveler** makes the switch $31.68 more expensive. These are examples with historical averages. For [current flight searches](https://ignav.com/docs/search), compare the [whole-party amounts](https://ignav.com/docs/response-format) once and keep [bag requirements](https://ignav.com/docs/filtering) consistent.
+
 ## Choose a tool
 
 | Tool | Example arguments | Result |

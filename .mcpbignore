@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 *.mcpb
 server.json
+gemini-extension.json
+skills/
