@@ -1,0 +1,63 @@
+---
+title: "Turn a shortlist into a fare search"
+description: "Prepare three comparable calendar requests in Python. Check a seven-day travel window at three airports while keeping the party, cabin, stops and bags fixed."
+---
+
+Two adults can fly from Indianapolis to Oakland, San Francisco or San Jose. They can leave on any of seven days and will check one bag between them. How many requests would it take to check all 21 combinations?
+
+**Three [fare calendar requests](https://ignav.com/docs/cheapest-dates)** cover the 21 airport-date combinations. One exact search checks the flights for a chosen date and airport. A booking-link lookup is a separate request. Both follow-up steps are optional, and [usage pricing](https://ignav.com/pricing) applies to the live service.
+
+## Prepare the requests offline
+
+Run the Python below in the [project environment](https://docs.page/gusgordon/airport-pair-history-mcp). It prints request bodies and makes **no network requests**. The traveler has agreed to use all three airports. We keep those explicit, including Oakland, which falls below the [default traffic minimum](https://docs.page/gusgordon/airport-pair-history-mcp/traffic-thresholds).
+
+```python
+import json
+from datetime import date, timedelta
+from airport_pair_history_mcp.server import compare_airport_pairs
+
+history = compare_airport_pairs("IND", "SFO", daily_minimum=0)
+observed = {row["pair"] for row in history["ranked"]}
+start = date.today() + timedelta(days=35)
+end = start + timedelta(days=6)
+
+for destination in ("OAK", "SFO", "SJC"):
+    pair = "IND-" + destination
+    print(pair, "reported" if pair in observed else "no historical row")
+    request = {
+        "origin": "IND",
+        "destination": destination,
+        "departure_date_range": {
+            "start": start.isoformat(),
+            "end": end.isoformat(),
+        },
+        "adults": 2,
+        "checked_bags": 1,
+        "cabin_class": "economy",
+        "max_stops": 1,
+        "market": "US",
+    }
+    print(json.dumps(request, indent=2))
+```
+
+The program prints a body even if a traveler-selected pair has no historical row. You can inspect each JSON object in the [playground](https://ignav.com/playground). Running an actual search requires an account. The local history tool never sends the request.
+
+## Compare totals on equal terms
+
+If you run this through the [hosted MCP tools](https://ignav.com/docs/mcp), use `search_cheapest_dates` once per object. Keep the airport code, the dates returned and the observation time with each result. Skip dates marked `no_price`. An estimate covers both people, so count it only once.
+
+Suppose three calendars returned the following **invented** lowest one-way totals in USD. Ground transport is the cost for the whole party to reach the same final address.
+
+| Destination | Two airfares together | Ground transport | Combined |
+| --- | ---: | ---: | ---: |
+| OAK | 530 | 82 | 612 |
+| SFO | 561 | 28 | 589 |
+| SJC | 555 | 62 | 617 |
+
+SFO has the highest airfare and the lowest combined total. The extra USD 31 in airfare saves USD 54 on the ride. That leaves the party USD 23 ahead of Oakland.
+
+## Verify a date
+
+For the SFO candidate, remove `departure_date_range` and set `departure_date` to the date of the chosen quote. Keep the other fields. Run [an exact search](https://ignav.com/docs/search) and check the flight times, currency, price status and baggage information. Calendar estimates can move. If you need a fair comparison after a change, check the other finalists too.
+
+Pass the chosen itinerary’s `ignav_id` to the [booking-link lookup](https://ignav.com/docs/booking-links) on the same account. A traveler checks the final price and completes the purchase with the seller. A list of booking links does not reserve a seat.

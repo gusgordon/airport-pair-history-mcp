@@ -1,0 +1,47 @@
+---
+title: "How often did a passenger cutoff hide a lower average fare?"
+description: "With a minimum of 50 passengers per day, 132 of 571 U.S. city-market pairs lost their lowest historical fare in Q1 2026. Check four thresholds and download the counts."
+---
+
+In the first quarter of 2026, a filter requiring 50 daily passengers per airport pair raised the lowest average fare in **132 of 571 comparisons (23.1%)**. In those 132 cases the median increase was **USD 52.15 each way**. The other 439 kept the same minimum.
+
+The filter changes which observations appear in the ranking. A higher minimum tells us which airports a watchlist might overlook. It says nothing about what any individual traveler paid.
+
+## Indianapolis to the Bay Area
+
+We grouped the [U.S. DOT airport-pair data](https://data.transportation.gov/Aviation/Consumer-Airfare-Report-Table-1a-All-U-S-Airport-P/tfrh-tu9e) by the two city markets. Here are the three reported pairs between Indianapolis and the San Francisco market in 2026-Q1.
+
+| Pair | Passengers per day | Mean in USD | Meets 50 |
+| --- | ---: | ---: | --- |
+| IND–OAK | 47.94 | 267.08 | No |
+| IND–SFO | 312.03 | 325.23 | Yes |
+| IND–SJC | 52.92 | 365.44 | Yes |
+
+Oakland drops out at 50. The new minimum is higher by **USD 58.14**. Subtract the original values first. The difference between 325.2255813 and 267.0818076 is 58.1437737. Subtracting the two rounded display values adds a cent.
+
+Try the [local MCP client](https://docs.page/gusgordon/airport-pair-history-mcp) to reproduce both rankings. The server uses the unrounded numbers to apply the filter and rank pairs, then returns fares rounded to cents.
+
+## What happens as the cutoff rises?
+
+We kept the same 571 comparisons throughout. The first column sets the minimum average daily passengers for each airport pair. The last column uses only comparisons whose minimum rose, so its population changes from row to row.
+
+| Minimum | Same | Higher | Empty | Median rise, USD |
+| ---: | ---: | ---: | ---: | ---: |
+| 10 | 541 | 30 | 0 | 39.93 |
+| 25 | 498 | 73 | 0 | 42.94 |
+| 50 | 439 | 132 | 0 | 52.15 |
+| 100 | 333 | 235 | 3 | 56.62 |
+
+A minimum of zero keeps all reported pairs. At 100, three comparisons have [no eligible pair](https://docs.page/gusgordon/airport-pair-history-mcp/missing-pairs). We keep them separate because there is no remaining fare to subtract from.
+
+## Two earlier quarters
+
+At the 50-passenger cutoff, the minimum rose in **117 of 579** comparisons in 2025-Q3 and **117 of 569** in 2025-Q4. The median increases among those affected were USD 38.55 and USD 45.30. Each quarter has its own set of qualifying markets, so the three medians describe different samples.
+
+## Reproduce the comparison
+
+[Download all 6,876 rows](https://github.com/gusgordon/airport-pair-history-mcp/releases/download/traffic-2026-q1/traffic.csv) or follow the [Python and SQL instructions](https://github.com/gusgordon/airport-pair-history-mcp/tree/main/analysis). For each quarter we took each unordered city-market pair in Table 1a with at least two reported airport pairs. Each comparison counts once, regardless of how many passengers it represents. We compared the lowest unfiltered mean with the lowest among pairs meeting each threshold.
+
+DOT combines both travel directions. Ticket mix, cabin, routes and season vary. Small passenger volumes can produce unusual means. This exercise does not establish current service or predict savings.
+
+When [choosing airports to track](https://ignav.com/docs/solutions/fare-analytics#airport-history), start with every airport the traveler can use. A thin historical sample is a reason to flag an estimate. For current fares, compare [the same departure dates](https://ignav.com/docs/solutions/flight-price-calendar) for each feasible pair.

@@ -11,3 +11,6 @@ __pycache__/
 server.json
 gemini-extension.json
 skills/
+docs.json
+docs/
+analysis/

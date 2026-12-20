@@ -53,6 +53,14 @@ Review the local command in [gemini-extension.json](gemini-extension.json). Rest
 
 Using the rounded means above, the one-way threshold is 2 × $39.16 = $78.32. A $55 increase **for the party** leaves $23.32. A $55 increase **per traveler** makes the switch $31.68 more expensive. These are examples with historical averages. For [current flight searches](https://ignav.com/docs/search), compare the [whole-party amounts](https://ignav.com/docs/response-format) once and keep [bag requirements](https://ignav.com/docs/filtering) consistent.
 
+## Try a passenger cutoff
+
+In 2026-Q1, Indianapolis–Oakland averaged 47.94 passengers a day. A cutoff of 50 hides that pair and raises the lowest reported average for the two city markets by **$58.14**. Across the 571 comparisons with multiple reported pairs, the same filter raised the minimum in 132 cases.
+
+[Run three local MCP calls](https://docs.page/gusgordon/airport-pair-history-mcp) · [Check four passenger thresholds](https://docs.page/gusgordon/airport-pair-history-mcp/traffic-thresholds) · [Explain a missing pair](https://docs.page/gusgordon/airport-pair-history-mcp/missing-pairs)
+
+To plan a search for future dates, [prepare a week of requests for three airports](https://docs.page/gusgordon/airport-pair-history-mcp/search-plan). The [calendar guide](https://ignav.com/docs/solutions/flight-price-calendar) explains why 21 airport-date combinations take three calendar requests and how to verify a candidate.
+
 ## Choose a tool
 
 | Tool | Example arguments | Result |

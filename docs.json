@@ -1,0 +1,41 @@
+{
+  "name": "U.S. Airport Pair History",
+  "description": "Use a local MCP server to compare historical airport fares and plan a search for current flights.",
+  "theme": {
+    "primaryLight": "#164C9E",
+    "primaryDark": "#9DC6FF"
+  },
+  "sidebar": [
+    {
+      "group": "Connect",
+      "pages": [
+        {
+          "title": "Try a local MCP call",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "group": "Interpret the data",
+      "pages": [
+        {
+          "title": "Passenger cutoffs",
+          "href": "/traffic-thresholds"
+        },
+        {
+          "title": "Missing airport pairs",
+          "href": "/missing-pairs"
+        }
+      ]
+    },
+    {
+      "group": "Plan a trip",
+      "pages": [
+        {
+          "title": "Prepare a fare search",
+          "href": "/search-plan"
+        }
+      ]
+    }
+  ]
+}

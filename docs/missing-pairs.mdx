@@ -1,0 +1,64 @@
+---
+title: "Why can an airport pair disappear?"
+description: "Distinguish a reported pair below the daily passenger minimum from an absent route or a missing price. Test three Tampa-area airports locally."
+---
+
+In 2026-Q1 a search starting with Allentown and Tampa (ABE–TPA) returns a fare for ABE–PIE and a null reference for the requested pair. The tool can also report a zero difference. Those results can all be correct at the same time.
+
+## Read the three lists
+
+Send `compare_airport_pairs` these arguments with the [local server](https://docs.page/gusgordon/airport-pair-history-mcp).
+
+```json
+{
+  "origin": "ABE",
+  "destination": "TPA",
+  "quarter": "2026-Q1",
+  "daily_minimum": 50
+}
+```
+
+| Pair | Where it appears | Explanation |
+| --- | --- | --- |
+| ABE–PIE | `ranked` | 208.89 daily passengers and a mean of USD 121.83 |
+| ABE–TPA | `below_minimum` | 20.38 daily passengers and a mean of USD 284.25 |
+| ABE–LAL | `absent_from_quarter` | No observation in this extract for this quarter |
+
+PIE, TPA and LAL belong to the same DOT market in this dataset. Use actual [airport codes](https://ignav.com/docs/airports) to keep those locations distinct. Check ground access before treating them as substitutes.
+
+## Check the unfiltered history
+
+From the release checkout, run the following in `uv run --locked python` or save it as a script.
+
+```python
+from airport_pair_history_mcp.server import (
+    airport_pair_history, compare_airport_pairs,
+)
+
+for row in airport_pair_history("ABE", "TPA")["quarters"]:
+    print(row["quarter"], row["mean_usd"], row["daily_passengers"])
+
+for minimum in (0, 50, 250):
+    data = compare_airport_pairs("ABE", "TPA", daily_minimum=minimum)
+    codes = [row["pair"] for row in data["ranked"]]
+    print(minimum, codes, data["additional_drop_usd"])
+```
+
+```text
+2025-Q3 None None
+2025-Q4 None None
+2026-Q1 284.25 20.38
+0 ['ABE-PIE', 'ABE-TPA'] 0.0
+50 ['ABE-PIE'] 0.0
+250 [] None
+```
+
+The first two quarters have no ABE–TPA observation. Lowering the cutoff cannot recover a missing row. For Q1, lowering the [passenger threshold](https://docs.page/gusgordon/airport-pair-history-mcp/traffic-thresholds) to zero restores ABE–TPA.
+
+## Interpret zero and null
+
+- `reference` is null at 50 because ABE–TPA fell below the cutoff.
+- `additional_drop_usd` asks how much more the average falls when both airports may change, compared with keeping at least one. ABE–PIE already keeps ABE. It wins both comparisons, so the difference is zero.
+- At 250, neither reported pair qualifies. There is no comparison and the difference is null.
+
+A historical gap by itself tells you nothing definitive about current service. A [fare calendar](https://ignav.com/docs/cheapest-dates) can also have a `no_price` date. That means a specific search returned no qualifying fare. Keep the dates and [filters](https://ignav.com/docs/filtering) when explaining that result to a traveler.

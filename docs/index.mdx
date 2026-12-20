@@ -1,0 +1,74 @@
+---
+title: "Compare nearby airports with a local MCP client"
+description: "Start the airport history server over standard input and output. Use a Python client to check which Bay Area airports appear in the U.S. DOT data."
+---
+
+A traveler flying from Indianapolis can use Oakland or San Francisco. Which airport had the lower average fare in early 2026? The answer changes if you require 50 passengers a day.
+
+This example starts a local server and makes three Model Context Protocol calls. It uses historical U.S. Department of Transportation data. You can run it without an API key, an AI model or a live fare request.
+
+## Get the release
+
+Install [uv](https://docs.astral.sh/uv/) and Git. From a terminal, run the following commands. The first setup downloads the project and its dependencies.
+
+```sh
+git clone --depth 1 --branch v1.0.0 https://github.com/gusgordon/airport-pair-history-mcp.git
+cd airport-pair-history-mcp
+uv sync --locked
+```
+
+For a desktop client, see the [MCPB bundle and setup instructions](https://github.com/gusgordon/airport-pair-history-mcp#connect-a-client). If you already use [Ignav’s hosted server](https://ignav.com/flight-mcp-server), give the local server a different name. Only the hosted server searches current flights.
+
+## Run the client
+
+Save this as `compare.py` in the project directory and run `uv run --locked python compare.py`. The client uses the same Python environment to start the server. The example works offline after setup.
+
+```python
+import asyncio
+import sys
+from mcp import Client, StdioServerParameters
+
+async def run():
+    config = StdioServerParameters(
+        command=sys.executable,
+        args=["-m", "airport_pair_history_mcp.server"],
+    )
+    async with Client(config) as client:
+        async def call(name, **arguments):
+            result = await client.call_tool(name, arguments)
+            if result.is_error or result.structured_content is None:
+                raise RuntimeError(result.content)
+            return result.structured_content
+
+        data = await call("find_airport_markets", query="OAK")
+        print(data["markets"][0]["codes"])
+        for cutoff in (0, 50):
+            comparison = await call(
+                "compare_airport_pairs",
+                origin="IND", destination="SFO",
+                quarter="2026-Q1", daily_minimum=cutoff,
+            )
+            best = comparison["lowest_overall"]
+            if best:
+                print(cutoff, best["pair"], best["mean_usd"])
+            else:
+                print(cutoff, "No eligible pair")
+
+asyncio.run(run())
+```
+
+Expected output with version 1.0.0 follows.
+
+```text
+['CCR', 'OAK', 'SFO', 'SJC']
+0 IND-OAK 267.08
+50 IND-SFO 325.23
+```
+
+## Read the result
+
+Oakland had the lower average fare, but IND–OAK averaged 47.94 passengers a day. At a minimum of 50, San Francisco moved to the top. The [passenger cutoff analysis](https://docs.page/gusgordon/airport-pair-history-mcp/traffic-thresholds) shows how often this happened across 571 markets.
+
+The four codes come from one DOT city market across three quarters. A code in that list can have [no observation for a particular route](https://docs.page/gusgordon/airport-pair-history-mcp/missing-pairs). Verify the [airports](https://ignav.com/docs/airports) the traveler can reach before planning any live comparison.
+
+The historical means combine both directions and different ticket types. [Plan a search for specific dates](https://docs.page/gusgordon/airport-pair-history-mcp/search-plan) if the traveler needs current flights. An assistant using the local tools may still send prompts and results to its model provider.
