@@ -2,7 +2,7 @@
 
 Which airports are worth checking on a trip? This read-only [Model Context Protocol](https://modelcontextprotocol.io/) server compares historical fares when you can change airports at either end. It runs over stdio with 6,307 observations from the U.S. Department of Transportation. After installation it works offline. No API keys or traveler records are needed.
 
-[Download version 1.0.0](https://github.com/gusgordon/airport-pair-history-mcp/releases/tag/v1.0.0) · [Source data](https://data.transportation.gov/Aviation/Consumer-Airfare-Report-Table-1a-All-U-S-Airport-P/tfrh-tu9e) · [Browse the airport study](https://gusgordon.github.io/us-airport-fare-gaps/)
+[Download version 1.0.0](https://github.com/gusgordon/airport-pair-history-mcp/releases/tag/v1.0.0) · [Source data](https://data.transportation.gov/Aviation/Consumer-Airfare-Report-Table-1a-All-U-S-Airport-P/tfrh-tu9e) · [Try the interactive fare grid](https://gusgordon.github.io/us-airport-fare-gaps/pairs/#2026-Q1-ORD-DAL)
 
 ## An example between Chicago and Dallas
 
@@ -16,6 +16,8 @@ Which airports are worth checking on a trip? This read-only [Model Context Proto
 Changing only the Chicago airport raised the average. So did changing only the Dallas airport. Changing both lowered the average by **$39.16 each way**. These are historical means across different tickets, including both travel directions. Check fares, schedules and ground transport for your own dates.
 
 ## Connect a client
+
+The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.gusgordon%2Fairport-pair-history-mcp/versions/latest) and [server.json](server.json) identify the same bundle. For clients that use the registry, look up `io.github.gusgordon/airport-pair-history-mcp` and select version 1.0.0. The registry metadata includes the SHA-256 checksum.
 
 Install [uv](https://docs.astral.sh/uv/) and Git. For a desktop client that accepts an `mcpServers` configuration, use the pinned release.
 
@@ -52,7 +54,7 @@ Use airport codes for both ends. The code order determines the display order. Th
 
 ## Check fares for a future trip
 
-[Ignav](https://ignav.com/) made this offline tool for route research. It has no live prices, booking links or ticketing functions. For current quotes, try individual pairs in the [flight search playground](https://ignav.com/playground). Keep the [airport codes](https://ignav.com/docs/airports), passenger counts and fare filters explicit. A [fare calendar](https://ignav.com/docs/cheapest-dates) can compare departure dates for each pair.
+[Ignav](https://ignav.com/) made this offline tool for route research. It has no live prices, booking links or ticketing functions. To decide [which airport pairs to track](https://ignav.com/docs/solutions/fare-analytics#airport-history), include every combination that works for your ground transfers. For current quotes, try individual pairs in the [flight search playground](https://ignav.com/playground). Keep the [airport codes](https://ignav.com/docs/airports), passenger counts and fare filters explicit. A [fare calendar](https://ignav.com/docs/cheapest-dates) can compare departure dates for each pair.
 
 For an assistant that also needs live searches, configure the [hosted flight MCP server](https://ignav.com/docs/mcp) separately. It requires an account and has [usage pricing](https://ignav.com/pricing). The local history server never contacts it.
 
