@@ -1,0 +1,10 @@
+.venv/
+.git/
+.gitattributes
+.gitignore
+.ruff_cache/
+dist/
+tests/
+__pycache__/
+*.pyc
+*.mcpb

@@ -1,0 +1,64 @@
+{
+  "manifest_version": "0.4",
+  "name": "airport-pair-history-mcp",
+  "display_name": "U.S. airport pair history",
+  "version": "1.0.0",
+  "description": "Compare historical airfares at both ends of a U.S. trip using three quarters of public DOT data. Runs locally after setup.",
+  "author": {
+    "name": "Ignav",
+    "url": "https://ignav.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gusgordon/airport-pair-history-mcp"
+  },
+  "homepage": "https://github.com/gusgordon/airport-pair-history-mcp",
+  "documentation": "https://github.com/gusgordon/airport-pair-history-mcp#choose-a-tool",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/airport_pair_history_mcp/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--locked",
+        "src/airport_pair_history_mcp/server.py"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "find_airport_markets",
+      "description": "Look up markets and airport codes in the sample."
+    },
+    {
+      "name": "airport_pair_history",
+      "description": "Look up three quarterly averages for one pair."
+    },
+    {
+      "name": "compare_airport_pairs",
+      "description": "Compare airport combinations in both markets at a chosen traffic threshold."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  },
+  "keywords": [
+    "airports",
+    "airfares",
+    "transportation",
+    "travel",
+    "history",
+    "data-analysis"
+  ],
+  "license": "MIT"
+}
